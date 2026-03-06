@@ -1,0 +1,387 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap');
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Roboto";
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+button {
+  display: inline-block;
+  border: none;
+  outline: none;
+  background-color: transparent;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+  
+  &:is(:active, :focus) {
+    background-color: rgb(116, 214, 125, .3);
+    color: green;
+  }
+}
+
+a {
+  display: inline-block;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+body {
+  margin: 0;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: min(2.5vw, 20px) min(5vw, 60px);
+  background-color: #dede;
+  border-bottom: 2px solid #dedecc;
+  width: 50%;
+}
+
+header .logo a {
+  font-size: min(5vw, 32px);
+  font-weight: 500;
+  color: #333;
+}
+
+header nav ul {
+  display: flex;
+  list-style-type: none;
+  padding: 0;
+}
+
+header nav ul li a {
+  font-size: 18px;
+  font-weight: 300;
+  padding: 10px 15px;
+  color: #000;
+  transition: color .3s ease;
+  
+  &:hover {
+    color: green;
+  }
+}
+
+header nav ul li:not(:last-of-type) a {
+  margin-right: 15px;
+}
+
+#cv {
+  background-color: #333;
+  color: #f7f7f7;
+  font-weight: 500;
+  font-size: min(3vw, 18px);
+  padding: min(3vw, 12px) min(4vw, 45px);
+  letter-spacing: 1px;
+  border-radius: 8px;
+  transition: background-color .3s ease;
+  position: fixed;
+  top: 25px;
+  right: 8%;
+  font-family: "Roboto";
+  z-index: 2;
+  
+  &:is(:hover, :active) {
+    background-color: #f7f7f7;
+    color: #333;
+  }
+}
+
+.side-bar {
+  display: none;
+}
+
+figure {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  right: 0;
+  max-width: 50%;
+  width: 100%;
+  height: 100%;
+  background-color: rgb(142, 166, 155);
+  padding: min(10vw, 50px) 0;
+}
+
+figure img {
+  display: inline-block;
+  transform: scaleX(-1);
+  max-width: 55%;
+  width: 100%;
+  border-radius: 10px;
+  margin-top: 50px;
+}
+
+main {
+  background-color: #f7f7f7;
+  width: 100%;
+  min-height: 100dvh;
+}
+
+main section {
+  display: flex;
+  align-items: center;
+  max-width: 50%;
+  width: 100%;
+  height: 100vh;
+  margin-right: auto;
+}
+
+h1, h2, h3 {
+  font-family: "Lora";
+}
+
+.content {
+  max-width: 75%;
+  width: 100%;
+  margin-left: auto;
+  margin-right: 50px;
+}
+
+#home h1 {
+  font-size: min(10vw, 72px);
+  font-weight: 500;
+  color: #111;
+}
+
+#home h4 {
+  font-size: min(6vw, 35px);
+  font-weight: 300;
+  margin-bottom: 60px;
+}
+
+p {
+  font-size: min(4vw, 17px);
+  font-weight: 300;
+  line-height: 2;
+  color: #222;
+}
+
+p b {
+  font-weight: bold;
+}
+
+main section ul {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 15px;
+  list-style-type: none;
+  margin: 20px 0 50px;
+  
+  & a {
+    font-size: min(4.5vw, 20px);
+    text-decoration: underline;
+    text-decoration-color: #555;
+    color: #333;
+  }
+}
+
+main section:not(#home):not(#contact) ul {
+  flex-direction: column;
+}
+
+#home #showCv {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  font-size: 18px;
+  padding: 5px 10px;
+  padding-left: 0;
+  color: #444;
+  
+  &::after {
+    content: "\2193";
+    display: inline-block;
+    font-size: 22px;
+    color: #000;
+  }
+}
+
+h3 {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  letter-spacing: 5px;
+  color: #222;
+  font-weight: 400;
+  margin: 30px 0;
+  font-size: min(5vw, 25px);
+  
+  &::after {
+    content: "";
+    flex: 1;
+    width: 100%;
+    height: 1px;
+    background-color: #444;
+    border-radius: 30px;
+  }
+}
+
+section:not(#home):not(#success) {
+  min-height: 80vh;
+}
+
+footer {
+  max-width: 50%;
+  width: 100%;
+  padding: 10px 0 20px;
+  background-color: #dede;
+  border-top: 2px solid #dedecc;
+}
+
+footer button:hover {
+  text-decoration: underline;
+  
+}
+
+footer .content button:not(:last-of-type) p {
+  border-right: 1px solid #999;
+  padding-right: 10px;
+}
+
+@media (max-width: 768px) {
+  header {
+    width: 100%;
+  }
+  header nav {
+    display: none;
+  }
+  #cv {
+    position: static;
+  }
+  figure {
+    position: static;
+    transform: none;
+    max-width: 100%;
+    margin-bottom: 30px;
+  }
+  
+  figure img {
+    max-width: 80%;
+    margin: 0 auto;
+  }
+  
+  #home,
+  #job,
+  #contact {
+    height: 60vh;
+  }
+  
+  main section,
+  footer {
+    max-width: 100%;
+    margin: 0;
+  }
+  
+  #home #showCv {
+    flex-direction: column;
+    gap: 10px;
+    
+    &::after {
+      font-size: 35px;
+    }
+  }
+  
+  #home,
+  footer {
+    text-align: center;
+  }
+  h3 {
+    flex-direction: column;
+    
+    &::after {
+      flex: unset;
+    }
+  }
+  main section ul {
+    justify-content: center;
+  }
+  main .content {
+    margin: 0 auto;
+  }
+  
+  .side-bar {
+    display: block;
+    border: 3px solid rgb(142, 206, 155);
+    border-radius: 6px;
+    padding: 5px;
+    z-index: 10;
+    
+    & span {
+      display: block;
+      width: 30px;
+      height: 5px;
+      margin: 4px;
+      background-color: rgb(142, 206, 145);
+      border-radius: 20px;
+      transition: all .3s ease;
+    }
+    
+    &.active .bar1 {
+      transform: translateY(9px) rotate(-45deg);
+    }
+    &.active .bar2 {
+      opacity: 0;
+    }
+    &.active .bar3 {
+      transform: translateY(-9px) rotate(45deg);
+    }
+  }
+  
+  header nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #fff;
+    z-index: 4;
+    animation: nav .3s ease forwards;
+    padding-top: 30px;
+    
+    & ul {
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+      padding: 40px;
+      
+      & li {
+        width: 100%;
+        text-align: center;
+        
+        & a {
+          width: 100%;
+          font-weight: 600;
+          font-family: "Lora";
+          font-size: 22px;
+        }
+      }
+    }
+  }
+}
+
+@keyframes nav {
+  from {
+    opacity: 0;
+    transform: translateY(-20%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
